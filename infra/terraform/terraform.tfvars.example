@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (git-ignored). No secrets here: passwords live in Key Vault.
+subscription_id        = "00000000-0000-0000-0000-000000000000"
+environment            = "prod"
+location               = "westeurope"
+api_image              = "ghcr.io/mariuszs-ceo/boardguard-api:0.1.0"
+web_image              = "ghcr.io/mariuszs-ceo/boardguard-web:0.1.0"
+key_vault_id           = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-security/providers/Microsoft.KeyVault/vaults/kv-boardguard"
+tags                   = { cost_center = "security" }
+
+# Optional LLM narrative polish (Azure OpenAI or any OpenAI-compatible endpoint):
+# llm_base_url            = "https://<resource>.openai.azure.com/openai/v1/"
+# llm_model               = "<deployment-name>"
+# llm_api_key_secret_name = "boardguard-llm-api-key"

@@ -1,0 +1,89 @@
+{
+  "_notice": "Fictional sample data for demos and tests. Brightpath Cloud is not a real company, every vendor name is invented, and no record refers to a real person or organization.",
+  "tenant": { "slug": "brightpath", "name": "Brightpath Cloud (sample)", "industry": "B2B SaaS, fictional sample organization" },
+  "sample_password": "BoardGuard-Demo-2026!",
+  "users": [
+    { "email": "admin@brightpath.example", "display_name": "Platform Admin (sample)", "title": "Workspace administrator", "role": "admin" },
+    { "email": "ciso@brightpath.example", "display_name": "Security Lead (sample)", "title": "Chief Information Security Officer", "role": "security_lead" },
+    { "email": "analyst@brightpath.example", "display_name": "GRC Analyst (sample)", "title": "Governance, risk and compliance analyst", "role": "analyst" },
+    { "email": "cfo@brightpath.example", "display_name": "Finance Executive (sample)", "title": "Chief Financial Officer", "role": "executive" },
+    { "email": "board@brightpath.example", "display_name": "Board Director (sample)", "title": "Audit and risk committee member", "role": "board_member" }
+  ],
+  "metrics": {
+    "_comment": "Six quarters, oldest first; the last value is the current reporting quarter. Shorter series are completed by the loader from the registers below: risk_exposure (sum of residual likelihood x impact of open and monitored risks, current and prior quarter) and vendors_assessed_pct (tier-1 and tier-2 vendors assessed in the last 12 months).",
+    "maturity_score": [2.4, 2.5, 2.7, 2.8, 3.0, 3.3],
+    "patch_sla_pct": [61, 64, 68, 72, 78, 89],
+    "critical_vulns_open": [142, 131, 118, 104, 87, 52],
+    "vuln_mttr_days": [41, 38, 35, 31, 26, 17],
+    "mfa_coverage_pct": [82, 86, 90, 93, 95, 96],
+    "edr_coverage_pct": [88, 90, 92, 94, 95, 97],
+    "mttd_hours": [30, 26, 22, 19, 16, 14],
+    "mttr_hours": [52, 47, 40, 34, 30, 27],
+    "phishing_click_pct": [9.8, 8.7, 7.9, 6.4, 5.6, 4.9],
+    "vendors_assessed_pct": [58, 60, 63, 66, 71],
+    "backup_restore_success_pct": [91, 92, 94, 95, 96, 96],
+    "availability_pct": [99.9, 99.92, 99.95, 99.94, 99.96, 99.97],
+    "risk_exposure": [182, 171, 160, 148]
+  },
+  "risks": [
+    { "ref": "R-001", "title": "Ransomware outage of the customer platform", "category": "Cyber resilience", "owner": "Chief Technology Officer", "now": [3, 5], "prior": [4, 5], "appetite": 10, "status": "open", "due_in_days": 120, "treatment": "Immutable backups, EDR on all servers, quarterly recovery exercises" },
+    { "ref": "R-002", "title": "Compromise of privileged cloud identities", "category": "Identity", "owner": "Head of Platform Security", "now": [3, 5], "prior": [4, 5], "appetite": 10, "status": "open", "due_in_days": 90, "treatment": "Phishing-resistant MFA and just-in-time admin access" },
+    { "ref": "R-003", "title": "Critical vendor breach exposing customer data", "category": "Third party", "owner": "Head of Procurement", "now": [4, 4], "prior": [4, 4], "appetite": 8, "status": "open", "due_in_days": 60, "treatment": "Tier-1 reassessments, contractual breach notice, data minimization" },
+    { "ref": "R-004", "title": "Unpatched internet-facing vulnerabilities", "category": "Vulnerability management", "owner": "VP Engineering", "now": [2, 4], "prior": [4, 4], "appetite": 8, "status": "monitoring", "due_in_days": 45, "treatment": "Automated patch pipeline with a 15-day critical SLA" },
+    { "ref": "R-005", "title": "Single-region dependency for the primary database", "category": "Resilience", "owner": "VP Infrastructure", "now": [3, 4], "prior": [3, 4], "appetite": 8, "status": "open", "due_in_days": 180, "treatment": "Cross-region replica and tested failover runbook" },
+    { "ref": "R-006", "title": "SOC 2 exception on change management", "category": "Compliance", "owner": "Head of GRC", "now": [3, 3], "prior": [3, 4], "appetite": 9, "status": "open", "due_in_days": 30, "treatment": "Enforced approvals for emergency changes with retained evidence" },
+    { "ref": "R-007", "title": "Sensitive data copied into non-production environments", "category": "Data protection", "owner": "Head of Data", "now": [3, 4], "prior": [2, 4], "appetite": 12, "status": "open", "due_in_days": 75, "treatment": "Synthetic test data and DLP scanning of non-production stores" },
+    { "ref": "R-008", "title": "Insider misuse of customer support tooling", "category": "Insider", "owner": "Head of Support Operations", "now": [2, 4], "prior": [2, 4], "appetite": 8, "status": "monitoring", "due_in_days": 120, "treatment": "Session recording and scoped support access" },
+    { "ref": "R-009", "title": "Customer data leakage through third-party AI model APIs", "category": "Emerging technology", "owner": "Chief Product Officer", "now": [3, 4], "prior": [2, 3], "appetite": 12, "status": "open", "due_in_days": 60, "treatment": "AI usage policy, zero-retention contracts, prompt redaction" },
+    { "ref": "R-010", "title": "Business email compromise and payment fraud", "category": "Fraud", "owner": "Chief Financial Officer", "now": [2, 3], "prior": [3, 3], "appetite": 9, "status": "monitoring", "due_in_days": 90, "treatment": "Dual approval for payment changes, DMARC enforcement" },
+    { "ref": "R-011", "title": "Customer data residency commitments not met", "category": "Regulatory", "owner": "General Counsel", "now": [2, 4], "prior": [2, 4], "appetite": 8, "status": "monitoring", "due_in_days": 150, "treatment": "Region pinning for regulated tenants and quarterly attestation" }
+  ],
+  "controls": [
+    { "framework": "SOC 2", "ref": "CC6.1", "title": "Logical access is restricted to authorized users", "owner": "Head of Platform Security", "status": "effective", "tested_days_ago": 40 },
+    { "framework": "SOC 2", "ref": "CC6.2", "title": "User provisioning and deprovisioning", "owner": "Head of IT", "status": "effective", "tested_days_ago": 40 },
+    { "framework": "SOC 2", "ref": "CC6.3", "title": "Periodic user access reviews", "owner": "Head of IT", "status": "partially_effective", "tested_days_ago": 35 },
+    { "framework": "SOC 2", "ref": "CC7.1", "title": "Vulnerability detection and remediation", "owner": "VP Engineering", "status": "effective", "tested_days_ago": 30 },
+    { "framework": "SOC 2", "ref": "CC7.2", "title": "Security event monitoring", "owner": "Security Operations Lead", "status": "effective", "tested_days_ago": 30 },
+    { "framework": "SOC 2", "ref": "CC7.4", "title": "Incident response", "owner": "Security Operations Lead", "status": "effective", "tested_days_ago": 55 },
+    { "framework": "SOC 2", "ref": "CC8.1", "title": "Change management approvals", "owner": "VP Engineering", "status": "partially_effective", "tested_days_ago": 25 },
+    { "framework": "SOC 2", "ref": "CC9.2", "title": "Vendor and business partner risk management", "owner": "Head of Procurement", "status": "effective", "tested_days_ago": 20 },
+    { "framework": "SOC 2", "ref": "A1.2", "title": "Backup and recovery", "owner": "VP Infrastructure", "status": "effective", "tested_days_ago": 60 },
+    { "framework": "SOC 2", "ref": "C1.1", "title": "Confidential information is identified and protected", "owner": "Head of Data", "status": "not_tested", "tested_days_ago": null },
+    { "framework": "ISO 27001", "ref": "A.5.19", "title": "Information security in supplier relationships", "owner": "Head of Procurement", "status": "partially_effective", "tested_days_ago": 50 },
+    { "framework": "ISO 27001", "ref": "A.5.24", "title": "Incident management planning and preparation", "owner": "Security Operations Lead", "status": "effective", "tested_days_ago": 50 },
+    { "framework": "ISO 27001", "ref": "A.5.30", "title": "ICT readiness for business continuity", "owner": "VP Infrastructure", "status": "effective", "tested_days_ago": 70 },
+    { "framework": "ISO 27001", "ref": "A.8.2", "title": "Privileged access rights", "owner": "Head of Platform Security", "status": "effective", "tested_days_ago": 45 },
+    { "framework": "ISO 27001", "ref": "A.8.8", "title": "Management of technical vulnerabilities", "owner": "VP Engineering", "status": "effective", "tested_days_ago": 30 },
+    { "framework": "ISO 27001", "ref": "A.8.13", "title": "Information backup", "owner": "VP Infrastructure", "status": "effective", "tested_days_ago": 60 },
+    { "framework": "ISO 27001", "ref": "A.8.15", "title": "Logging", "owner": "Security Operations Lead", "status": "effective", "tested_days_ago": 30 },
+    { "framework": "ISO 27001", "ref": "A.8.32", "title": "Change management", "owner": "VP Engineering", "status": "effective", "tested_days_ago": 25 }
+  ],
+  "findings": [
+    { "ref": "F-101", "framework": "SOC 2", "title": "Emergency production changes lack retained approval evidence", "severity": "high", "status": "remediating", "owner": "VP Engineering", "due_in_days": 20 },
+    { "ref": "F-102", "framework": "SOC 2", "title": "Quarterly access reviews incomplete for two internal systems", "severity": "medium", "status": "open", "owner": "Head of IT", "due_in_days": -10 },
+    { "ref": "F-103", "framework": "ISO 27001", "title": "Security reviews not refreshed for three tier-1 suppliers", "severity": "medium", "status": "remediating", "owner": "Head of Procurement", "due_in_days": 35 },
+    { "ref": "F-104", "framework": "ISO 27001", "title": "Asset inventory gaps for ephemeral compute", "severity": "low", "status": "open", "owner": "VP Infrastructure", "due_in_days": 60 },
+    { "ref": "F-105", "framework": "SOC 2", "title": "Log retention below policy on one cluster", "severity": "medium", "status": "closed", "owner": "Security Operations Lead", "due_in_days": -30 }
+  ],
+  "incidents": [
+    { "ref": "INC-0412", "title": "Credential-stuffing attempt against the customer login", "severity": "sev2", "category": "Account takeover", "status": "resolved", "detected_days_ago": 12, "hours_to_resolve": 9, "customer_impact": false, "summary": "Rate limiting and bot defense engaged; no accounts confirmed compromised." },
+    { "ref": "INC-0409", "title": "Misconfigured storage bucket in a test account", "severity": "sev3", "category": "Cloud misconfiguration", "status": "resolved", "detected_days_ago": 28, "hours_to_resolve": 4, "customer_impact": false, "summary": "Bucket held synthetic data only; policy guardrail added." },
+    { "ref": "INC-0405", "title": "Phishing campaign targeting the finance team", "severity": "sev3", "category": "Phishing", "status": "resolved", "detected_days_ago": 41, "hours_to_resolve": 6, "customer_impact": false, "summary": "Two reported, zero credential submissions; sender domains blocked." },
+    { "ref": "INC-0401", "title": "Partial API outage after a failed certificate rotation", "severity": "sev2", "category": "Availability", "status": "resolved", "detected_days_ago": 63, "hours_to_resolve": 3, "customer_impact": true, "summary": "Twenty-six minutes of elevated errors for one region; rotation now automated." },
+    { "ref": "INC-0415", "title": "Suspicious OAuth grant from a third-party integration", "severity": "sev2", "category": "Third party", "status": "contained", "detected_days_ago": 4, "hours_to_resolve": null, "customer_impact": false, "summary": "Grant revoked; vendor investigation in progress." },
+    { "ref": "INC-0388", "title": "Malware on a contractor laptop", "severity": "sev3", "category": "Endpoint", "status": "resolved", "detected_days_ago": 104, "hours_to_resolve": 5, "customer_impact": false, "summary": "EDR isolated the device within minutes." },
+    { "ref": "INC-0379", "title": "Exposed secret in a public code snippet", "severity": "sev2", "category": "Secrets exposure", "status": "resolved", "detected_days_ago": 131, "hours_to_resolve": 2, "customer_impact": false, "summary": "Secret rotated; pre-commit secret scanning enforced." },
+    { "ref": "INC-0371", "title": "Denial-of-service against the marketing site", "severity": "sev4", "category": "Availability", "status": "resolved", "detected_days_ago": 150, "hours_to_resolve": 1, "customer_impact": false, "summary": "Absorbed by the CDN; no product impact." }
+  ],
+  "vendors": [
+    { "ref": "V-01", "name": "Ledgerline Payments", "service": "Payment processing", "tier": 1, "data_access": "restricted", "assessed_days_ago": 30, "open_findings": 2, "has_soc2_report": true, "concentration": true },
+    { "ref": "V-02", "name": "Cumulus Hosting", "service": "Primary cloud infrastructure", "tier": 1, "data_access": "restricted", "assessed_days_ago": 120, "open_findings": 0, "has_soc2_report": true, "concentration": true },
+    { "ref": "V-03", "name": "Signalbox Support", "service": "Customer support desk", "tier": 1, "data_access": "confidential", "assessed_days_ago": 380, "open_findings": 3, "has_soc2_report": false, "concentration": false },
+    { "ref": "V-04", "name": "Vantage Model Labs", "service": "Hosted AI model API", "tier": 2, "data_access": "confidential", "assessed_days_ago": 20, "open_findings": 1, "has_soc2_report": false, "concentration": false },
+    { "ref": "V-05", "name": "Atlasgate Identity", "service": "Workforce single sign-on", "tier": 1, "data_access": "internal", "assessed_days_ago": 90, "open_findings": 0, "has_soc2_report": true, "concentration": true },
+    { "ref": "V-06", "name": "Kestrel Logging", "service": "Log analytics", "tier": 2, "data_access": "confidential", "assessed_days_ago": 200, "open_findings": 1, "has_soc2_report": true, "concentration": false },
+    { "ref": "V-07", "name": "Quillmark Docs", "service": "Contract e-signature", "tier": 2, "data_access": "confidential", "assessed_days_ago": 150, "open_findings": 0, "has_soc2_report": true, "concentration": false },
+    { "ref": "V-08", "name": "Parcelwise HR", "service": "HR information system", "tier": 2, "data_access": "restricted", "assessed_days_ago": 300, "open_findings": 0, "has_soc2_report": true, "concentration": false },
+    { "ref": "V-09", "name": "Bluefin Insights", "service": "Product analytics", "tier": 3, "data_access": "internal", "assessed_days_ago": 500, "open_findings": 0, "has_soc2_report": false, "concentration": false }
+  ]
+}
